@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Люмен: уход за автомобилем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-BKDtS7wp.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-RUFczxgR.css">
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="orb orb-d"></span>
+    <span class="orb orb-e"></span>
+  </div>
+
+  <header class="hero">
+    <p class="brand">Люмен</p>
+    <h1>Уход за автомобилем без спешки</h1>
+    <p class="lead">Полировка, химчистка и керамика. Выберите услугу и оставьте заявку. Мы предложим состав работ под состояние кузова.</p>
+  </header>
+
+  <main class="page">
+    <form id="order-form" novalidate>
+      <p id="form-error" class="form-error" hidden></p>
+
+      <section class="block">
+        <h2>Услуга</h2>
+        <div class="field">
+          <label for="service_id">Интересующая услуга</label>
+          <select id="service_id" name="service_id" required>
+            <option value="">Загрузка услуг…</option>
+          </select>
+          <p id="service_id-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="budget">Бюджет: <output id="budget-value" for="budget"></output></label>
+          <input id="budget" name="budget" type="range" min="30000" max="350000" step="5000" value="80000">
+          <p class="hint" id="budget-hint">Диапазон появится после выбора услуги.</p>
+          <p id="budget-error" class="field-error" hidden></p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Контакты</h2>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="last_name">Фамилия</label>
+            <input id="last_name" name="last_name" type="text" autocomplete="family-name" maxlength="100" required>
+            <p id="last_name-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="first_name">Имя</label>
+            <input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="100" required>
+            <p id="first_name-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="middle_name">Отчество</label>
+            <input id="middle_name" name="middle_name" type="text" autocomplete="additional-name" maxlength="100">
+            <p id="middle_name-error" class="field-error" hidden></p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+7 900 000-00-00">
+            <p id="phone-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Эл. почта</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="name@example.com">
+            <p class="hint">Нужен телефон или почта.</p>
+            <p id="email-error" class="field-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>О бизнесе</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="company">Компания</label>
+            <input id="company" name="company" type="text" autocomplete="organization" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="niche">Ниша</label>
+            <input id="niche" name="niche" type="text" maxlength="200" required>
+            <p id="niche-error" class="field-error" hidden></p>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Кто вы</legend>
+          <label class="choice"><input type="radio" name="role" value="Сотрудник" required> Сотрудник</label>
+          <label class="choice"><input type="radio" name="role" value="Руководитель"> Руководитель</label>
+          <p id="role-error" class="field-error" hidden></p>
+        </fieldset>
+        <div class="field">
+          <label for="company_size">Размер компании: <output id="company_size-value" for="company_size"></output></label>
+          <input id="company_size" name="company_size" type="range" min="1" max="5" step="1" value="2">
+        </div>
+        <div class="field">
+          <label for="business_size">Размер бизнеса: <output id="business_size-value" for="business_size"></output></label>
+          <input id="business_size" name="business_size" type="range" min="1" max="5" step="1" value="2">
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Задача</h2>
+        <div class="field">
+          <label for="task_type">Тип задачи</label>
+          <input id="task_type" name="task_type" type="text" maxlength="200" required>
+          <p id="task_type-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="task_volume">Объём задачи: <output id="task_volume-value" for="task_volume"></output></label>
+          <input id="task_volume" name="task_volume" type="range" min="1" max="5" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="need_volume">Объём потребности: <output id="need_volume-value" for="need_volume"></output></label>
+          <input id="need_volume" name="need_volume" type="range" min="1" max="5" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="deadline">Срок: <output id="deadline-value" for="deadline"></output></label>
+          <input id="deadline" name="deadline" type="range" min="1" max="5" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="business_info">О задаче</label>
+          <textarea id="business_info" name="business_info" rows="4" maxlength="2000" required></textarea>
+          <p id="business_info-error" class="field-error" hidden></p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Связь</h2>
+        <fieldset class="field">
+          <legend>Удобный способ связи</legend>
+          <label class="choice"><input type="radio" name="contact_method" value="Телефон" required> Телефон</label>
+          <label class="choice"><input type="radio" name="contact_method" value="Эл. почта"> Эл. почта</label>
+          <label class="choice"><input type="radio" name="contact_method" value="Telegram"> Telegram</label>
+          <label class="choice"><input type="radio" name="contact_method" value="WhatsApp"> WhatsApp</label>
+          <p id="contact_method-error" class="field-error" hidden></p>
+        </fieldset>
+        <div class="field">
+          <label for="convenient_time">Удобное время</label>
+          <input id="convenient_time" name="convenient_time" type="text" maxlength="120" required placeholder="Будни после 18:00">
+          <p id="convenient_time-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="3" maxlength="4000"></textarea>
+        </div>
+      </section>
+
+      <button type="submit" id="submit">Отправить заявку</button>
+    </form>
+
+    <section id="success" class="success" hidden>
+      <h2>Заявка отправлена!</h2>
+      <p>Мы свяжемся с вами в ближайшее время.</p>
+      <button type="button" id="another">Отправить ещё одну</button>
+    </section>
+  </main>
+</body>
+</html>
